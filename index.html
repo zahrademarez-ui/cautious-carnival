@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique de Squishies - Mode Infini</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f0e6d2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* En-tête avec les pièces */
+    header {
+      background: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 10px;
+      z-index: 10;
+    }
+
+    .coins {
+      font-size: 24px;
+      font-weight: bold;
+      color: #d4af37;
+    }
+
+    /* Message de confirmation d'achat / gain */
+    #message-box {
+      min-height: 35px;
+      margin-bottom: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    /* Meuble d'étagères */
+    .bookcase {
+      background: #8b5a2b;
+      border: 12px solid #5c3a1e;
+      border-radius: 12px;
+      padding: 10px;
+      width: 100%;
+      max-width: 850px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Étage */
+    .shelf-row {
+      background: #a06836;
+      border-bottom: 15px solid #5c3a1e;
+      padding: 25px 10px 10px 10px;
+      display: flex;
+      justify-content: space-around;
+      gap: 15px;
+      border-radius: 4px;
+      flex-wrap: wrap;
+    }
+
+    /* Boîtes de Squishies */
+    .squishy-box {
+      background: #ffffff;
+      border: 3px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 15px;
+      width: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .squishy-box:hover:not(.opening) {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+    }
+
+    .squishy-img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      border-radius: 8px;
+    }
+
+    .squishy-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .squishy-price {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #b78103;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .squishy-reward {
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #2e7d32;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    /* Animation quand la boîte est temporairement ouverte */
+    .squishy-box.opening {
+      cursor: default;
+      background: #fdfdfd;
+      border-color: #4caf50;
+    }
+
+    .sold-badge {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ff9800;
+      color: white;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .opening .sold-badge {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span>🪙 Pièces :</span>
+    <span id="coins-display" class="coins">1000</span>
+  </header>
+
+  <div id="message-box"></div>
+
+  <div class="bookcase">
+
+    <div class="shelf-row">
+
+      <!-- Dumpling -->
+      <div class="squishy-box" onclick="buySquishy('Dumpling', 100, 'dumpling.png', this)">
+        <img class="squishy-img" src="boite.png" alt="Boîte Mystère">
+        <div class="squishy-name">Dumpling</div>
+        <div class="squishy-price">Prix : 100 pièces</div>
+        <div class="squishy-reward">Gain : 50 / 100 / 200 🪙</div>
+        <div class="sold-badge">DÉBALLÉ !</div>
+      </div>
+
+      <!-- Mini Dumpling -->
+      <div class="squishy-box" onclick="buySquishy('Mini Dumpling', 100, 'mini-dumpling.png', this)">
+        <img class="squishy-img" src="boite.png" alt="Boîte Mystère">
+        <div class="squishy-name">Mini Dumpling</div>
+        <div class="squishy-price">Prix : 100 pièces</div>
+        <div class="squishy-reward">Gain : 50 / 100 / 200 🪙</div>
+        <div class="sold-badge">DÉBALLÉ !</div>
+      </div>
+
+      <!-- Butter -->
+      <div class="squishy-box" onclick="buySquishy('Butter', 100, 'butter.png', this)">
+        <img class="squishy-img" src="boite.png" alt="Boîte Mystère">
+        <div class="squishy-name">Butter</div>
+        <div class="squishy-price">Prix : 100 pièces</div>
+        <div class="squishy-reward">Gain : 50 / 100 / 200 🪙</div>
+        <div class="sold-badge">DÉBALLÉ !</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    let currentCoins = 1000;
+    const possibleRewards = [50, 100, 200];
+
+    function buySquishy(name, cost, squishyImageName, element) {
+      // Éviter le double-clic pendant que la boîte est ouverte
+      if (element.classList.contains('opening')) return;
+
+      if (currentCoins >= cost) {
+        // Sélection aléatoire de la récompense (50, 100 ou 200)
+        const randomIndex = Math.floor(Math.random() * possibleRewards.length);
+        const rewardCoins = possibleRewards[randomIndex];
+
+        // Calcul du nouveau solde
+        currentCoins = currentCoins - cost + rewardCoins;
+        document.getElementById('coins-display').textContent = currentCoins;
+
+        // Afficher l'image du Squishy déballé
+        const imgElement = element.querySelector('.squishy-img');
+        imgElement.src = squishyImageName;
+        imgElement.alt = name;
+        element.classList.add('opening');
+
+        // Message de confirmation
+        const msgBox = document.getElementById('message-box');
+        msgBox.textContent = `🎉 Bravo ! Vous déballez le ${name} et gagnez +${rewardCoins} 🪙 !`;
+        msgBox.style.color = "#2e7d32";
+
+        // Réinitialiser la boîte après 2.5 secondes pour pouvoir rejouer à l'infini
+        setTimeout(() => {
+          imgElement.src = "boite.png";
+          imgElement.alt = "Boîte Mystère";
+          element.classList.remove('opening');
+        }, 2500);
+
+      } else {
+        const msgBox = document.getElementById('message-box');
+        msgBox.textContent = "❌ Vous n'avez pas assez de pièces !";
+        msgBox.style.color = "#c62828";
+      }
+    }
+  </script>
+
+</body>
+</html>
